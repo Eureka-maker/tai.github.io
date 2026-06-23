@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泰州分公司 2026年6月22日 业务经营会待办事项看板</title>
+<style>
+  :root {
+    --pan-primary: #1a56db; --pan-bg: #eff6ff; --pan-border: #bfdbfe; --pan-accent: #3b82f6;
+    --xue-primary: #047857; --xue-bg: #ecfdf5; --xue-border: #a7f3d0; --xue-accent: #10b981;
+    --dept-primary: #7c3aed; --dept-bg: #f5f3ff; --dept-border: #ddd6fe; --dept-accent: #8b5cf6;
+    --bg: #f1f5f9; --card-bg: #ffffff;
+    --text: #1e293b; --text-secondary: #64748b;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08); --shadow-lg: 0 10px 30px rgba(0,0,0,0.1);
+    --radius: 14px; --radius-sm: 8px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+
+  /* ===== HEADER ===== */
+  .header { background: linear-gradient(135deg, #1e3a5f 0%, #0f2640 100%); color: #fff; padding: 22px 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 16px; }
+  .header .back-btn { display: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; font-size: 16px; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+  .header .back-btn:hover { background: rgba(255,255,255,0.2); }
+  .header .header-info { flex: 1; }
+  .header h1 { font-size: 20px; font-weight: 700; }
+  .header .meta { font-size: 12px; opacity: 0.75; margin-top: 4px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* ===== HOME PAGE ===== */
+  .home-page { padding: 28px 32px; max-width: 1100px; margin: 0 auto; }
+  .home-page .page-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; text-align: center; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .entry-card { background: var(--card-bg); border-radius: var(--radius); padding: 0; box-shadow: var(--shadow); cursor: pointer; transition: all 0.25s; overflow: hidden; position: relative; }
+  .entry-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .entry-card .card-top { padding: 24px 24px 16px; }
+  .entry-card .card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
+  .entry-card.pan .card-icon { background: var(--pan-bg); color: var(--pan-primary); }
+  .entry-card.xue .card-icon { background: var(--xue-bg); color: var(--xue-primary); }
+  .entry-card.dept .card-icon { background: var(--dept-bg); color: var(--dept-primary); }
+  .entry-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .entry-card .card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+  .entry-card .card-stats { display: flex; gap: 0; border-top: 1px solid #f1f5f9; }
+  .entry-card .card-stats .stat { flex: 1; text-align: center; padding: 14px 8px; }
+  .entry-card .card-stats .stat + .stat { border-left: 1px solid #f1f5f9; }
+  .entry-card .card-stats .stat-val { font-size: 24px; font-weight: 700; line-height: 1.1; }
+  .entry-card .card-stats .stat-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .entry-card.pan .stat-val { color: var(--pan-primary); }
+  .entry-card.xue .stat-val { color: var(--xue-primary); }
+  .entry-card.dept .stat-val { color: var(--dept-primary); }
+  .entry-card .card-hint { background: #f8fafc; padding: 10px 24px; font-size: 11px; color: #94a3b8; text-align: right; }
+
+  /* ===== DETAIL PAGE ===== */
+  .detail-page { display: none; padding: 0 32px 32px; max-width: 1200px; margin: 0 auto; }
+
+  /* Filter */
+  .filter-bar { background: var(--card-bg); border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; box-shadow: var(--shadow); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .filter-bar .filter-group { display: flex; align-items: center; gap: 5px; }
+  .filter-bar label { font-size: 12px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+  .filter-bar select { padding: 6px 30px 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 12px; background: #fff; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; }
+  .filter-bar select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+  .filter-bar .reset-btn { padding: 6px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 12px; background: #fff; cursor: pointer; transition: all 0.15s; }
+  .filter-bar .reset-btn:hover { background: #f3f4f6; }
+  .filter-bar .result-badge { margin-left: auto; font-size: 12px; color: var(--text-secondary); padding: 5px 12px; background: #f8fafc; border-radius: 20px; font-weight: 500; }
+
+  /* Sub-project blocks */
+  .sub-project { background: var(--card-bg); border-radius: var(--radius); margin-bottom: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .sub-project-title { padding: 12px 20px; font-size: 13px; font-weight: 700; background: #f8fafc; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 8px; }
+  .sub-project-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .detail-page.pan .dot { background: var(--pan-accent); }
+  .detail-page.xue .dot { background: var(--xue-accent); }
+  .detail-page.dept .dot { background: var(--dept-accent); }
+
+  /* Task items */
+  .task-list { list-style: none; }
+  .task-item { padding: 12px 20px; border-bottom: 1px solid #f8fafc; display: flex; align-items: flex-start; gap: 12px; transition: background 0.12s; }
+  .task-item:last-child { border-bottom: none; }
+  .task-item:hover { background: #fafbfc; }
+  .task-num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; color: #fff; }
+  .detail-page.pan .task-num { background: var(--pan-accent); }
+  .detail-page.xue .task-num { background: var(--xue-accent); }
+  .detail-page.dept .task-num { background: var(--dept-accent); }
+  .task-content { flex: 1; min-width: 0; }
+  .task-text { font-size: 13px; line-height: 1.5; word-break: break-word; }
+  .task-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 5px; }
+  .tag { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .tag-person { background: #f0f9ff; color: #0369a1; }
+  .tag-deadline-date { background: #fef3c7; color: #92400e; }
+  .tag-deadline-ongoing { background: #d1fae5; color: #065f46; }
+  .tag-deadline-policy { background: #f3f4f6; color: #4b5563; }
+  .tag-deadline-overdue { background: #fee2e2; color: #991b1b; }
+
+  .empty-state { text-align: center; padding: 40px; color: #94a3b8; font-size: 14px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .home-page, .detail-page { padding-left: 12px; padding-right: 12px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .filter-bar { flex-direction: column; align-items: stretch; }
+    .filter-bar .result-badge { margin-left: 0; text-align: center; }
+  }
+
+  @media print {
+    .header { position: static; }
+    .filter-bar, .back-btn { display: none !important; }
+    .detail-page { display: block !important; }
+    .home-page { display: none !important; }
+    .sub-project { break-inside: avoid; box-shadow: none; border: 1px solid #e5e7eb; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <button class="back-btn" id="backBtn" onclick="goHome()" title="返回首页">←</button>
+  <div class="header-info">
+    <h1>📋 泰州分公司 2026年6月22日 业务经营会待办事项</h1>
+    <div class="meta">
+      <span>🕐 2026年6月22日 15:00-18:00</span>
+      <span>📍 线上腾讯会议</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="home-page" id="homePage">
+  <div class="page-subtitle">👆 点击卡片进入对应待办事项明细，支持按项目分类、责任人、完成时间筛选</div>
+  <div class="card-grid" id="cardGrid"></div>
+</div>
+
+<!-- ===== DETAIL PAGE ===== -->
+<div class="detail-page" id="detailPage">
+  <div class="filter-bar" id="filterBar"></div>
+  <div id="detailContent"></div>
+</div>
+
+<script>
+// ============ DATA ============
+const DATA = [
+  {
+    title: "分公司总经理潘总工作部署",
+    type: "pan",
+    icon: "📌",
+    subs: ["AI落地","重点业务推进","营业部督导"],
+    items: [
+      {project:"AI落地",num:"1",task:"对高净值客户核心业务覆盖分析报告-员工维度-覆盖率排名表格，加入高净值客户数较起初变化数和周度覆盖率变化数据",person:"沈子淇",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"AI落地",num:"2",task:"对产品户净佣金top20/百万资产周净创收top20/净佣金变化top10数据，建议使用AI龙虾制作相关看板",person:"黄婧",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"重点业务推进",num:"1",task:"开户业务：了解永定东路营业部线上开户方式，跟进恒迅投顾量化策略平台获客，获客周报周日发送给潘总",person:"陈依晴",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"重点业务推进",num:"2",task:"随着单一股票组合授权资产越来越大，客户接收指令后跟投可能会导致股价瞬间上涨，存在触发异常交易的风险，建议以合理化建议形式提给总部，例如控制单主理人规模等",person:"陆玫",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"重点业务推进",num:"3",task:"继续提升交叉销售覆盖率，应签尽签",person:"各营业部负责人",deadline:"持续",deadlineType:"ongoing"},
+      {project:"重点业务推进",num:"4",task:"上市公司覆盖确立为营业部辖区负责制",person:"各营业部负责人",deadline:"待定",deadlineType:"policy"},
+      {project:"营业部督导",num:"1",task:"上半年绩效指标查漏补缺：新开户/6月份标准销量",person:"各营业部负责人",deadline:"2026-06-30",deadlineType:"date"},
+      {project:"营业部督导",num:"2",task:"各营业部总经理对考核有不同意见的，于本周五前以书面形式（邮件/微信）发送潘总，周末讨论合理性，对合理的意见建议将于下周正式进行调整",person:"各营业部负责人",deadline:"2026-06-26",deadlineType:"date"},
+      {project:"营业部督导",num:"3",task:"泰兴国庆西路营业部需盘点周五拜访的高潜客户后续的相关需求，包括华达定增和现金管理，建议请资管刘翔和黄贝蕾老师定制方案",person:"陶津",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"营业部督导",num:"4",task:"泰兴国庆西路营业部会后与营业部员工讨论后报送产品标准销量6月完成预期",person:"陶津",deadline:"2026-06-23",deadlineType:"date"},
+      {project:"营业部督导",num:"5",task:"泰兴国庆西路营业部王启的股票组合依赖少数高净值客户风险较高，建议通过交叉销售组合扩大客户覆盖度",person:"陶津",deadline:"持续",deadlineType:"ongoing"},
+      {project:"营业部督导",num:"6",task:"靖江富阳路营业部会后确认即将落地的wefund折算系数和入金时间点",person:"蔡理昂",deadline:"2026-06-23",deadlineType:"date"},
+      {project:"营业部督导",num:"7",task:"泰州永定东路营业部会后同步各产品最新业绩情况",person:"苗根平",deadline:"2026-06-23",deadlineType:"date"},
+      {project:"营业部督导",num:"8",task:"泰州分公司业务部在客户类指标上面全面落后，需关注相关经营情况并采取相关措施，例如对新员工督导",person:"周玉婷",deadline:"待定",deadlineType:"policy"}
+    ]
+  },
+  {
+    title: "分公司副总经理薛总工作安排",
+    type: "xue",
+    icon: "🎯",
+    subs: ["获客","股票组合交叉销售"],
+    items: [
+      {project:"获客",num:"1",task:"重点督导兴化获客工作；持续关注业务部获客情况；整理传导各家分公司获客经验，开展日常银证获客常态化督导工作",person:"薛总",deadline:"持续",deadlineType:"ongoing"},
+      {project:"获客",num:"2",task:"与中信银行泰州分行见面敲定美好超市获客方案",person:"薛总",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"股票组合交叉销售",num:"1",task:"重点关注兴化、靖江条件升佣交叉销售情况;督导泰兴、永定东路(邀请总部老师)条件升佣交叉销售工作",person:"薛总",deadline:"持续",deadlineType:"ongoing"},
+      {project:"股票组合交叉销售",num:"2",task:"完成燎原先锋1号组合策略会，各营业部周二下午报送参会人数",person:"各营业部负责人",deadline:"2026-06-23",deadlineType:"date"}
+    ]
+  },
+  {
+    title: "各营业部总经理及各业务部门负责人本周工作计划",
+    type: "dept",
+    icon: "📊",
+    subs: ["泰兴国庆西路营业部","泰州永定东路营业部","靖江富阳路营业部","姜堰东大街营业部","泰州兴化英武中路营业部","泰州分公司业务部","泰州分公司机构部"],
+    items: [
+      {project:"泰兴国庆西路营业部",num:"1",task:"周一陪同招商局继续推进恩捷股份定增项目",person:"陶津",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"泰兴国庆西路营业部",num:"2",task:"本周冲刺季度数据:标准销量、新开财富客户、smart督导弥补个人数据缺口",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰兴国庆西路营业部",num:"3",task:"确定月末高净值客户流转名单",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州永定东路营业部",num:"1",task:"重点客户拜访:济川药业张煜、超高净值客户戴总(私募)、超高净值客户武玉芳(公募)，高净值客户陈素红(龙旗目标客户)",person:"苗根平",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"泰州永定东路营业部",num:"2",task:"6.26渠道学员上海线下活动",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州永定东路营业部",num:"3",task:"6.26营业部「春启新程，聚势共赢」2026年第7期投资沙龙(科技行情的持续性探讨和内部轮动策略--石允潜)",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州永定东路营业部",num:"4",task:"6月标准销量、重点私募",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州永定东路营业部",num:"5",task:"零售客户smart推进、交叉销售提佣签约覆盖",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"靖江富阳路营业部",num:"1",task:"WeFund定制客户魏万贵走进管理人活动(2-3家管理人、资管)",person:"蔡理昂",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"靖江富阳路营业部",num:"2",task:"陆X账户如意宝认购安排 (6.26）",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"靖江富阳路营业部",num:"3",task:"两个WeFund流程入金安排跟进(资管一黄贝蕾)",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"靖江富阳路营业部",num:"4",task:"组织6.25中信银行高净值客户活动开展(预计12人)",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"靖江富阳路营业部",num:"5",task:"组织6.27靖江零距离活动开展(预计10-12人)",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"靖江富阳路营业部",num:"6",task:"组织客户参加燎原先锋1号主理人沟通会(预计10人)",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"靖江富阳路营业部",num:"7",task:"重点做好股票组合升佣工作的推广开展，本周要有明确提升成效",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"姜堰东大街营业部",num:"1",task:"重点客户拜访",person:"徐燕",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"姜堰东大街营业部",num:"2",task:"营业部半年各项业务开展情况的督促完成(两融上周已完成，本周重点配置宝、标准销量)，重点升佣签约客户的覆盖与零售客户SmarT授权",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"姜堰东大街营业部",num:"3",task:"7月3日高净值客户活动客户持续沟通，名单确认",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州兴化英武中路营业部",num:"1",task:"协同营业部同事完成私募产品销售，督导标准产品销量的完成",person:"王晓彤",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"泰州兴化英武中路营业部",num:"2",task:"好想来张总等人的约见碰面",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州兴化英武中路营业部",num:"3",task:"永宁工厂上门拜访，尽可能的争取落地",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州分公司业务部",num:"1",task:"上半年收尾阶段重点补齐业务缺口",person:"周玉婷",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"泰州分公司业务部",num:"2",task:"6月27日杨含枭客户活动邀约 约50-60客户",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州分公司业务部",num:"3",task:"跟进准备7月4日谢权客户活动承办工作",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州分公司业务部",num:"4",task:"高净值客户拜访：中信银行行长及龙旗潜在客户",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州分公司机构部",num:"1",task:"跟进信银打款进度，国金和东方红产品备案及材料准备",person:"黄婧",deadline:"2026-06-29",deadlineType:"date"},
+      {project:"泰州分公司机构部",num:"2",task:"恒生PB通模块采购流程的沟通和提交",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州分公司机构部",num:"3",task:"管理人拜访计划:添禄、卿云、阳泽",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州分公司机构部",num:"4",task:"跟进罗维 SMART授权情况",person:"",deadline:"待定",deadlineType:"policy"},
+      {project:"泰州分公司机构部",num:"5",task:"泰分重点合作私募产品的业绩跟踪以及全市场管理人业绩情况",person:"",deadline:"待定",deadlineType:"policy"}
+    ]
+  }
+];
+
+// ============ FIXUP: 将各部门合并单元格的责任人/截止时间向下继承 ============
+// Excel中各营业部/部门的第二行起，责任人和截止时间为合并单元格（空白），需从首行继承
+var deptSection = DATA.find(function(s){ return s.type === 'dept'; });
+if (deptSection) {
+  var lastPerson = '', lastDeadline = '', lastDeadlineType = '';
+  deptSection.items.forEach(function(item) {
+    if (item.num === '1') {
+      // 每个部门的第一行：记录当前部门的责任人和截止时间
+      lastPerson = item.person;
+      lastDeadline = item.deadline;
+      lastDeadlineType = item.deadlineType;
+    } else {
+      // 后续行：如果责任人为空，则继承本部门首行的数据
+      if (!item.person) item.person = lastPerson;
+      if (item.deadline === '待定' && lastDeadline !== '待定') {
+        item.deadline = lastDeadline;
+        item.deadlineType = lastDeadlineType;
+      }
+    }
+  });
+}
+
+// ============ STATE ============
+let currentSection = null; // null = home, or DATA index
+
+// ============ HELPERS ============
+function pDisp(p) { return p || '（未指定）'; }
+
+function getDeadlineTag(item) {
+  var today = '2026-06-23';
+  if (item.deadlineType === 'ongoing') return { cls: 'tag-deadline-ongoing', text: '🔄 ' + item.deadline };
+  if (item.deadlineType === 'policy') return { cls: 'tag-deadline-policy', text: '📌 ' + item.deadline };
+  if (item.deadline < today) return { cls: 'tag-deadline-overdue', text: '⚠️ ' + item.deadline + ' (已逾期)' };
+  return { cls: 'tag-deadline-date', text: '📅 ' + item.deadline };
+}
+
+// ============ BUILD HOME PAGE ============
+function buildHome() {
+  var grid = document.getElementById('cardGrid');
+  var types = ['pan','xue','dept'];
+  var labels = ['潘总部署', '薛总安排', '营业部/部门计划'];
+  grid.innerHTML = DATA.map(function(s, i) {
+    var total = s.items.length;
+    var overdue = s.items.filter(function(it){ return it.deadlineType === 'date' && it.deadline < '2026-06-23'; }).length;
+    var ongoing = s.items.filter(function(it){ return it.deadlineType === 'ongoing'; }).length;
+    var policy = s.items.filter(function(it){ return it.deadlineType === 'policy'; }).length;
+    return '<div class="entry-card ' + s.type + '" onclick="openSection(' + i + ')">' +
+      '<div class="card-top">' +
+        '<div class="card-icon">' + s.icon + '</div>' +
+        '<h2>' + s.title + '</h2>' +
+        '<div class="card-desc">' + (i===0 ? '按事项分类：AI落地、重点业务推进、营业部督导' : i===1 ? '按业务分类：获客、股票组合交叉销售' : '按部门分类：7个营业部/业务部门') + '</div>' +
+      '</div>' +
+      '<div class="card-stats">' +
+        '<div class="stat"><div class="stat-val">' + total + '</div><div class="stat-label">待办总数</div></div>' +
+        '<div class="stat"><div class="stat-val">' + (overdue>0 ? '⚠ '+overdue : '0') + '</div><div class="stat-label">已逾期</div></div>' +
+        '<div class="stat"><div class="stat-val">' + (ongoing>0 ? '🔄 '+ongoing : '0') + '</div><div class="stat-label">长期待办</div></div>' +
+        '<div class="stat"><div class="stat-val">' + policy + '</div><div class="stat-label">政策类</div></div>' +
+      '</div>' +
+      '<div class="card-hint">点击查看明细 →</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ============ OPEN SECTION ============
+function openSection(index) {
+  currentSection = index;
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('detailPage').style.display = 'block';
+  document.getElementById('backBtn').style.display = 'flex';
+  buildDetailFilters(index);
+  renderDetail();
+}
+
+// ============ GO HOME ============
+function goHome() {
+  currentSection = null;
+  document.getElementById('homePage').style.display = 'block';
+  document.getElementById('detailPage').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'none';
+}
+
+// ============ BUILD DETAIL FILTERS ============
+function buildDetailFilters(index) {
+  var s = DATA[index];
+  var filterBar = document.getElementById('filterBar');
+
+  // Project options (use section's own subs)
+  var projOpts = '<option value="">全部</option>';
+  s.subs.forEach(function(sub) {
+    projOpts += '<option value="' + sub + '">' + sub + '</option>';
+  });
+
+  // Person options (only persons in this section)
+  var persons = {};
+  s.items.forEach(function(it) {
+    if (it.person) persons[it.person] = true;
+  });
+  var persOpts = '<option value="">全部</option>';
+  Object.keys(persons).sort().forEach(function(p) {
+    persOpts += '<option value="' + p + '">' + p + '</option>';
+  });
+
+  filterBar.innerHTML =
+    '<div class="filter-group">' +
+      '<label>📂 项目类型：</label>' +
+      '<select id="fltProject" onchange="renderDetail()">' + projOpts + '</select>' +
+    '</div>' +
+    '<div class="filter-group">' +
+      '<label>👤 责任人：</label>' +
+      '<select id="fltPerson" onchange="renderDetail()">' + persOpts + '</select>' +
+    '</div>' +
+    '<div class="filter-group">' +
+      '<label>⏰ 完成时间：</label>' +
+      '<select id="fltDeadline" onchange="renderDetail()">' +
+        '<option value="">全部</option>' +
+        '<option value="overdue">已逾期</option>' +
+        '<option value="this-week">本周内(6/23-6/29)</option>' +
+        '<option value="ongoing">长期待办(持续)</option>' +
+        '<option value="policy">政策类(待定)</option>' +
+      '</select>' +
+    '</div>' +
+    '<button class="reset-btn" onclick="resetDetailFilters()">🔄 重置筛选</button>' +
+    '<span class="result-badge" id="detailBadge">共 <strong id="detailCount">0</strong> 项待办</span>';
+}
+
+function resetDetailFilters() {
+  document.getElementById('fltProject').value = '';
+  document.getElementById('fltPerson').value = '';
+  document.getElementById('fltDeadline').value = '';
+  renderDetail();
+}
+
+function getDetailFilters() {
+  return {
+    project: document.getElementById('fltProject').value,
+    person: document.getElementById('fltPerson').value,
+    deadline: document.getElementById('fltDeadline').value
+  };
+}
+
+// ============ RENDER DETAIL ============
+function renderDetail() {
+  var s = DATA[currentSection];
+  var f = getDetailFilters();
+  var container = document.getElementById('detailContent');
+  var detailPage = document.getElementById('detailPage');
+  detailPage.className = 'detail-page ' + s.type;
+
+  // Filter items
+  var filtered = s.items.filter(function(item) {
+    if (f.project && item.project !== f.project) return false;
+    if (f.person && item.person !== f.person) return false;
+    if (f.deadline) {
+      var today = '2026-06-23';
+      if (f.deadline === 'overdue' && !(item.deadlineType === 'date' && item.deadline < today)) return false;
+      if (f.deadline === 'this-week' && !(item.deadlineType === 'date' && item.deadline >= today && item.deadline <= '2026-06-29')) return false;
+      if (f.deadline === 'ongoing' && item.deadlineType !== 'ongoing') return false;
+      if (f.deadline === 'policy' && item.deadlineType !== 'policy') return false;
+    }
+    return true;
+  });
+
+  // Group by sub-project
+  var grouped = {};
+  s.subs.forEach(function(sub) { grouped[sub] = []; });
+  filtered.forEach(function(item) {
+    if (grouped[item.project] !== undefined) {
+      grouped[item.project].push(item);
+    }
+  });
+
+  var html = '';
+  s.subs.forEach(function(sub) {
+    var items = grouped[sub] || [];
+    if (items.length === 0) return;
+    html += '<div class="sub-project">' +
+      '<div class="sub-project-title"><span class="dot"></span>' + sub +
+        ' <span style="font-weight:400;font-size:11px;color:#94a3b8;">(' + items.length + '项)</span></div>' +
+      '<div class="task-list">' + items.map(renderTaskItem).join('') + '</div>' +
+    '</div>';
+  });
+
+  if (filtered.length === 0) {
+    html = '<div class="empty-state">🔍 当前筛选条件下无匹配待办事项</div>';
+  }
+
+  container.innerHTML = html;
+  document.getElementById('detailCount').textContent = filtered.length;
+}
+
+function renderTaskItem(item) {
+  var dt = getDeadlineTag(item);
+  return '<div class="task-item">' +
+    '<span class="task-num">' + item.num + '</span>' +
+    '<div class="task-content">' +
+      '<div class="task-text">' + item.task + '</div>' +
+      '<div class="task-meta">' +
+        '<span class="tag tag-person">👤 ' + pDisp(item.person) + '</span>' +
+        '<span class="tag ' + dt.cls + '">' + dt.text + '</span>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+// ============ INIT ============
+buildHome();
+</script>
+</body>
+</html>
